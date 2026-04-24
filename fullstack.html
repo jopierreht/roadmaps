@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Developer Roadmap 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --bg: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f3f4f6;
+            --text-dim: rgba(243, 244, 246, 0.4);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            overflow-x: hidden;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Animation */
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.15; animation: float 30s infinite ease-in-out; }
+        .orb-1 { width: 600px; height: 600px; background: var(--primary); top: -200px; left: -200px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--secondary); bottom: -150px; right: -150px; animation-delay: -10s; }
+        .orb-3 { width: 450px; height: 450px; background: var(--accent); top: 30%; left: 60%; animation-delay: -20s; }
+        
+        @keyframes float { 
+            0%, 100% { transform: translate(0, 0) scale(1); } 
+            33% { transform: translate(60px, -60px) scale(1.1); } 
+            66% { transform: translate(-40px, 40px) scale(0.9); } 
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            background: rgba(3, 7, 18, 0.5);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Roadmap Container */
+        .roadmap-container {
+            max-width: 1200px;
+            margin: 120px auto 300px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Central Spine */
+        .roadmap-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--accent), transparent);
+            transform: translateX(-50%);
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Roadmap Items */
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+            transition: var(--transition);
+            scroll-margin-top: 150px;
+        }
+
+        .roadmap-item.inactive {
+            opacity: 0.15;
+            filter: grayscale(0.8) blur(1px);
+            pointer-events: none;
+        }
+
+        .roadmap-item.active {
+            opacity: 1;
+            filter: none;
+            transform: scale(1.05);
+            pointer-events: all;
+        }
+
+        /* Milestones (Main Steps) */
+        .milestone {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .roadmap-item.active .milestone {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        /* Projects */
+        .project-milestone {
+            background: linear-gradient(135deg, var(--secondary) 0%, #7c3aed 100%);
+            border: none;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2);
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .roadmap-item.active .project-milestone {
+            transform: scale(1.1);
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Tool Cards */
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            width: 380px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .roadmap-item.left { justify-content: flex-start; padding-left: 100px; }
+        .roadmap-item.right { justify-content: flex-end; padding-right: 100px; }
+
+        /* Choice Section */
+        .choice-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--border);
+            border-radius: 40px;
+            padding: 40px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+        }
+
+        .choice-title {
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            background: rgba(6, 182, 212, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .choice-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .choice-grid .tool-card {
+            width: 320px;
+        }
+
+        /* Recommendation Badge */
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 950;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 10px var(--primary-glow);
+            z-index: 5;
+            text-transform: uppercase;
+        }
+
+        /* Connector Lines for Cards */
+        .roadmap-item.left .tool-card::after,
+        .roadmap-item.right .tool-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 2px;
+            background: var(--border);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .roadmap-item.left .tool-card::after { right: -100px; }
+        .roadmap-item.right .tool-card::after { left: -100px; }
+
+        .roadmap-item.active .tool-card {
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(99, 102, 241, 0.2);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .roadmap-item.active .tool-card::after {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .tool-logo-wrap {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .roadmap-item.active .tool-logo-wrap {
+            border-color: var(--primary-glow);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .tool-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .logo-brighten {
+            filter: brightness(0) invert(1) drop-shadow(0 4px 8px rgba(255,255,255,0.2));
+        }
+
+        .tool-info h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .tool-info p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        /* Details Overlay */
+        .details-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .details-overlay.active { display: flex; opacity: 1; }
+
+        .details-content {
+            background: linear-gradient(135deg, #111827, #030712);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 700px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(40px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .details-overlay.active .details-content { transform: translateY(0); }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover { background: var(--secondary); border-color: var(--secondary); transform: rotate(90deg); }
+
+        .details-header { display: flex; align-items: center; gap: 30px; margin-bottom: 35px; }
+        .details-header img { width: 80px; height: 80px; object-fit: contain; }
+        .details-header h2 { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.02em; }
+
+        .details-body h4 { color: var(--primary); margin: 30px 0 15px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+        .details-body ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+        .details-body li { padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid var(--border); color: var(--text-main); font-size: 0.95rem; }
+        .details-body li::before { content: '✓'; color: var(--accent); margin-right: 12px; font-weight: 900; }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            z-index: 100;
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.6), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+        /* CTA Section */
+        .cta-container {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            backdrop-filter: blur(20px);
+            padding: 60px 40px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(99, 102, 241, 0.1);
+            max-width: 700px;
+            width: 100%;
+        }
+        .cta-container h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 15px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-container p { font-size: 1.1rem; margin-bottom: 35px; color: var(--text-dim); line-height: 1.6; }
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 20px 45px;
+            border-radius: 50px;
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+        .cta-button:hover { 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 20px 40px var(--primary-glow);
+            background: #fff;
+            color: var(--primary);
+        }
+
+        .counter { font-weight: 700; font-size: 1rem; color: #fff; min-width: 80px; text-align: center; font-variant-numeric: tabular-nums; }
+
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            padding: 160px 20px 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: var(--transition);
+            scroll-margin-top: 100px;
+        }
+
+        .intro.inactive {
+            opacity: 0.1;
+            filter: blur(5px);
+        }
+
+        .intro h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 950;
+            line-height: 1.05;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 20%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+            max-width: 12ch;
+        }
+
+        .intro p {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        .start-hint {
+            margin-top: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .roadmap-container::before { left: 30px; }
+            .roadmap-item { justify-content: flex-start !important; padding-left: 60px !important; margin-bottom: 50px; }
+            .tool-card { width: 100%; }
+            .roadmap-item.left .tool-card::after, .roadmap-item.right .tool-card::after {
+                left: -30px !important;
+                width: 30px !important;
+            }
+            .header { padding: 15px 25px; }
+            .intro h1 { font-size: 3rem; }
+            .details-content { padding: 30px 20px; }
+            .choice-grid .tool-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo">MINISKILL | FULLSTACK ROADMAP 2026</div>
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <div class="roadmap-container" id="roadmap">
+        
+        <section class="intro roadmap-item" id="step-0">
+            <h1>Bati yon karyè antanke Enjenyè Full Stack</h1>
+            <p>Yon gid konplè nan lang Haytien pou ede ou navige nan mond devlopman lojisyèl la an 2026.</p>
+            <div class="start-hint">Klike NEXT pou kòmanse vwayaj la ↓</div>
+        </section>
+
+        <!-- Milestone: Fondasyon -->
+        <div class="roadmap-item" id="step-1">
+            <div class="milestone">FONDASYON</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-2" onclick="showDetail('html')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/5847f5bdcef1014c0b5e489c.png" alt="HTML" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>HTML5</h3>
+                    <p>Langaj Markup</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-3" onclick="showDetail('css')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/1280px-CSS3_logo.svg.png" alt="CSS" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>CSS3</h3>
+                    <p>Styling</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-4" onclick="showDetail('js')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://static.vecteezy.com/system/resources/previews/027/127/463/non_2x/javascript-logo-javascript-icon-transparent-free-png.png" alt="JS" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>JavaScript</h3>
+                    <p>Langaj pwogramasyon</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Milestone: Zouti JavaScript -->
+        <div class="roadmap-item" id="step-5">
+            <div class="milestone">ZOUTI JAVASCRIPT</div>
+        </div>
+
+        <div class="roadmap-item right" id="step-6" onclick="showDetail('typescript')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/960px-Typescript_logo_2020.svg.png" alt="TS" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>TypeScript</h3>
+                    <p>Tip done estatik</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-7" onclick="showDetail('npm')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Npm-logo.svg/3840px-Npm-logo.svg.png" alt="npm" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>npm / pnpm</h3>
+                    <p>Jesyon package</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-8" onclick="showDetail('git')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/5847f981cef1014c0b5e48be.png" alt="Git" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Git & GitHub</h3>
+                    <p>Jesyon vèsyon kòd sous</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-9" onclick="showDetail('vite')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://img.icons8.com/fluent/1200/vite.jpg" alt="Vite" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Vite</h3>
+                    <p>Zouti Konstriksyon</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-10" onclick="showDetail('project1')">
+            <div class="project-milestone">🚀 PWOJÈ 1: SIT WÈB ESTATIK</div>
+        </div>
+
+        <!-- Milestone: Frameworks -->
+        <div class="roadmap-item" id="step-11">
+            <div class="milestone">FRAMEWORKS & UI</div>
+        </div>
+
+        <div class="roadmap-item right" id="step-12" onclick="showDetail('react')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>React</h3>
+                    <p>Bibliyotèk UI</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-13" onclick="showDetail('nextjs')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://cdn.worldvectorlogo.com/logos/next-js.svg" alt="Next.js" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Next.js</h3>
+                    <p>Framework</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-14" onclick="showDetail('tailwind')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tailwind_CSS_Logo.svg/1280px-Tailwind_CSS_Logo.svg.png" alt="Tailwind" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Tailwind CSS</h3>
+                    <p>Utility First</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-15" onclick="showDetail('project2')">
+            <div class="project-milestone">🚀 PWOJÈ 2: DASHBOARD APP</div>
+        </div>
+
+        <!-- Milestone: Backend -->
+        <div class="roadmap-item" id="step-16">
+            <div class="milestone">BACKEND & DB</div>
+        </div>
+
+        <!-- STEP 17: CHOICE SECTION -->
+        <div class="roadmap-item" id="step-17">
+            <div class="choice-section">
+                <div class="choice-title">Chwazi YON langaj (Choose ONE)</div>
+                <div class="choice-grid">
+                    <div class="tool-card" onclick="showDetail('nodejs')">
+                        <div class="badge">REKÒMANDE</div>
+                        <div class="tool-logo-wrap">
+                            <img src="https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg" alt="Node" class="tool-logo">
+                        </div>
+                        <div class="tool-info">
+                            <h3>Node.js</h3>
+                            <p>JS Runtime</p>
+                        </div>
+                    </div>
+                    <div class="tool-card" onclick="showDetail('python')">
+                        <div class="tool-logo-wrap">
+                            <img src="https://www.vectorlogo.zone/logos/python/python-icon.svg" alt="Python" class="tool-logo">
+                        </div>
+                        <div class="tool-info">
+                            <h3>Python</h3>
+                            <p>Langaj pwogramasyon altènatif</p>
+                        </div>
+                    </div>
+                    <div class="tool-card" onclick="showDetail('go')">
+                        <div class="tool-logo-wrap">
+                            <img src="https://www.vectorlogo.zone/logos/golang/golang-icon.svg" alt="Go" class="tool-logo">
+                        </div>
+                        <div class="tool-info">
+                            <h3>Go (Golang)</h3>
+                            <p>Langaj pwogramasyon altènatif</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-18" onclick="showDetail('rest')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.clipartmax.com/png/middle/291-2915452_graph-ql-logo-graphql-logo-png.png" alt="REST" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>RESTful API & JWT</h3>
+                    <p>Dizay API ak Sekirite</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-19" onclick="showDetail('postgresql')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/960px-Postgresql_elephant.svg.png" alt="Postgres" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>PostgreSQL</h3>
+                    <p>Baz doneSQL</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-20" onclick="showDetail('redis')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/584830b5cef1014c0b5e4a9c.png" alt="Redis" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Redis</h3>
+                    <p>In-Memory Caching</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-21" onclick="showDetail('project3')">
+            <div class="project-milestone">🚀 PWOJÈ 3: PLATFÒM E-KOMÈS FULL STACK</div>
+        </div>
+
+        <!-- Milestone: DevOps -->
+        <div class="roadmap-item" id="step-22">
+            <div class="milestone">DEVOPS & INFRA</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-23" onclick="showDetail('linux')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Linux" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Baz Linux</h3>
+                    <p>Jesyon sèvè</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-24" onclick="showDetail('docker')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/62a9c7c08ff6441a2952dad3.png" alt="Docker" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Docker</h3>
+                    <p>Containers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-25" onclick="showDetail('cicd')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/5847f981cef1014c0b5e48be.png" alt="CI/CD" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>GitHub Actions</h3>
+                    <p>Otomatizasyon CI/CD</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-26" onclick="showDetail('aws')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>AWS & Monitoring</h3>
+                    <p>Cloud & Obsèvasyon</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-27" onclick="showDetail('vercel')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/vercel/vercel-icon.svg" alt="Vercel" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Vercel</h3>
+                    <p>Ebèjeman</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-28">
+            <div class="milestone">Felisitasyon! 🎉</div>
+        </div>
+
+        <div class="roadmap-item" id="step-29">
+            <div class="cta-container">
+                <h2>Pare pou kòmanse?</h2>
+                <p>Rejwenn platfòm <strong>MiniSkill</strong> la pou w aprann tout teknoloji sa yo ak pwofesè kalifye an kreyòl.</p>
+                <a href="https://miniskill.briye.co/search-courses" target="_blank" class="cta-button">Antre nan MiniSkill Kounye a</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="navigate(-1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="counter" id="stepCounter">1 / 30</div>
+        <button class="btn" id="nextBtn" onclick="navigate(1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <div class="details-overlay" id="overlay" onclick="closeDetail()">
+        <div class="details-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeDetail()">×</button>
+            <div id="detailsBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const toolDetails = {
+            html: { name: 'HTML5', logo: 'https://assets.stickpng.com/images/5847f5bdcef1014c0b5e489c.png', desc: 'HTML (HyperText Markup Language) reprezante tankou kolòn vèrtèbral yon sit wèb, li bay estrikti esansyèl pou kontni tankou tit, paragraf, ak imaj. Li itilize yon sistèm senp ki rele "tags" pou idantifye cada moso enfòmasyon, sa ki pèmèt navigatè a konnen egzakteman ki sa kontni an ye pou li ka afiche li byen pou itilizatè a', learn: ['Tags ak atribi bazik', 'Eleman semantik (header, nav, etc)', 'Fòm ak validasyon done', 'Aksesibilite (ARIA)', 'Baz SEO ak Meta tags'], time: '2-3 semèn', level: 'Debitan' },
+            css: { name: 'CSS3', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/1280px-CSS3_logo.svg.png', desc: 'CSS (Cascading Style Sheets) se tankou rad ak makiyaj yon sit wèb, yo itilize l pou kontwole koulè, polis ekriti (fonts), ak fason paj wèb la ranje. Li pèmèt ou transfòme yon dokiman senp an yon bèl paj ki parèt pwofesyonèl, li defini egzakteman fason cada eleman HTML dwe parèt sou diferan gwosè ekran.', learn: ['Flexbox & CSS Grid', 'Responsive (Media Queries)', 'Animasyon & Transitions', 'Variables (Custom Properties)', 'SASS/SCSS Preprocessors'], time: '3-4 semèn', level: 'Debitan' },
+            js: { name: 'JavaScript', logo: 'https://static.vecteezy.com/system/resources/previews/027/127/463/non_2x/javascript-logo-javascript-icon-transparent-free-png.png', desc: 'JavaScript se tankou sèvo ak venn yon sit wèb, li bay lojik ak mouvman entelijan ki fè paj la vin entèraktif epi vivan. Li pèmèt ou kreye fonksyonalite konplèks tankou galri foto ki ka defile, kat jeyografik entèraktif, ak mizajou an tan reyèl san ou pa bezwen rafrechi tout paj la nèt.', learn: ['DOM Manipulation', 'Async/Await & Promises', 'ES6+ Syntax (Arrow functions)', 'Fetch API & JSON', 'LocalStorage & Storage'], time: '6-8 semèn', level: 'Entèmedyè' },
+            typescript: { name: 'TypeScript', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/960px-Typescript_logo_2020.svg.png', desc: 'TypeScript se tankou yon vèsyon JavaScript ki pi strik ak plis òganize, li ede devlopè yo jwenn erè ak fay pandan y ap ekri kòd la toujou. Li ajoute "tip done" nan varyab ak fonksyon ou yo, sa ki sèvi tankou yon asistan entegre ki fè gwo pwojè yo pi fasil pou jere epi li redui chans pou kòd la kraze.', learn: ['Interfaces & Type Aliases', 'Generics', 'TS Config setup', 'Integration ak Frameworks', 'Type Checking in CI'], time: '2-3 semèn', level: 'Entèmedyè' },
+            npm: { name: 'npm / pnpm', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Npm-logo.svg/3840px-Npm-logo.svg.png', desc: 'npm ak pnpm se tankou gwo bwat zouti oswa depo pou JavaScript, yo pèmèt devlopè yo telechaje epi pataje moso kòd ki ka sèvi plizyè fwa in pwojè yo trè fasil. Pandan ke npm se estanda ki pi popilè a, pnpm se yon vèsyon ki pi rapid epi ki pi efikas ki ekonomize espas sou òdinatè ou paske li pataje menm fichye yo pou plizyè pwojè diferan.', learn: ['package.json management', 'Semantic Versioning', 'npm scripts automation', 'pnpm Workspaces', 'Security audits'], time: '1 semèn', level: 'Debitan' },
+            git: { name: 'Git & GitHub', logo: 'https://assets.stickpng.com/images/5847f981cef1014c0b5e48be.png', desc: 'Git se yon sistèm ki pèmèt ou swiv tout chanjman ou fè nan kòd ou epi travay ansanm ak lòt moun san pèdi anyen. GitHub se yon platfòm sou entènèt kote ou ka sere pwojè Git ou yo epi montre travay ou (pòtfolyo) bay lemonn antye.', learn: ['Git Commits & Branches', 'Push & Pull requests', 'Merge conflicts', 'GitHub Profile/Portfolio', 'Code Reviews'], time: '2-3 semèn', level: 'Debitan' },
+            vite: { name: 'Vite', logo: 'https://img.icons8.com/fluent/1200/vite.jpg', desc: 'Vite se yon zouti modèn ki pèmèt devlopè yo wè chanjman yo fè nan kòd yo a prèske enstantane pandan y ap travay. Li rann pwosesis devlopman an pi rapid parce que li prepare ak lanse pwojè yo nan yon tan ki trè kout konpare ak ansyen zouti yo.', learn: ['HMR (Hot Module Replacement)', 'Build Optimization', 'Plugin Ecosystem', 'Environment Variables', 'Asset handling'], time: '1 semèn', level: 'Entèmedyè' },
+            project1: { name: 'Pwojè 1: Sit Wèb Statik', logo: 'https://cdn-icons-png.flaticon.com/512/1087/1087815.png', desc: 'Kreye yon sit wèb pèsonèl oswa yon pòtfolyo senp ak HTML ak CSS sèlman. Sa a pral pèmèt ou pratike estrikti paj ak jan pou ou fè yon bèl dizayn.', learn: ['Dizayn Responsif', 'Layout ak Flexbox/Grid', 'Semantik HTML', 'Hosting sou GitHub Pages'], time: '1-2 semèn', level: 'Evalyasyon' },
+            react: { name: 'React', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg', desc: 'React se yon bibliyotèk JavaScript yo itilize pou konstwi entèfas itilizatè ki bèl epi ki rapid anpil. Li pèmèt ou separe sit wèb la an plizyè ti moso ki rele "konponan" (components), sa ki fè l pi fasil pou jere ak reitilize menm pati yo nan plizyè kote.', learn: ['Hooks (useState, useEffect)', 'Component Lifecycle', 'Context API & State', 'React Router', 'Testing with Vitest'], time: '6-8 semèn', level: 'Entèmedyè' },
+            nextjs: { name: 'Next.js', logo: 'https://cdn.worldvectorlogo.com/logos/next-js.svg', isWhite: true, desc: 'Next.js se yon kad (framework) ki bati sou React pou ede w kreye sit wèb ki trè rapid epi ki optimize pou motè rechèch tankou Google. Li jere anpil fwa otomatikman jan paj yo chaje sou sèvè a ak wout yo (routing), sa ki pèmèt ou konsantre plis sou ekri kòd aplikasyon w lan.', learn: ['App Router architecture', 'Server & Client Components', 'Server Actions', 'Dynamic Routing', 'Image & Font Optimization'], time: '4-6 semèn', level: 'Avanse' },
+            tailwind: { name: 'Tailwind CSS', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tailwind_CSS_Logo.svg/1280px-Tailwind_CSS_Logo.svg.png', desc: 'Tailwind CSS se yon zouti ki pèmèt ou bay sit wèb ou estil byen vit lè ou itilize klas ki deja prepare dirèkteman nan HTML ou a. Olye pou w ekri gwo fichye CSS separe, ou jis ajoute ti mo kle pou kontwole koulè, espas, ak jan bagay yo ranje yon fason ki trè senp.', learn: ['Utility Classes workflow', 'Responsive Design', 'Customizing tailwind.config', 'Dark Mode support', 'Plugins ecosystem'], time: '2 semèn', level: 'Entèmedyè' },
+            project2: { name: 'Pwojè 2: Dashboard App', logo: 'https://cdn-icons-png.flaticon.com/512/1087/1087815.png', desc: 'Bati yon dashboard ki ka afiche done meteyo oswa nouvèl lè l sèvi avèk React ak yon API piblik. Ou pral aprann kijan pou w jere eta aplikasyon an ak kominike ak lòt sèvis.', learn: ['Fetching Data (Fetch/Axios)', 'State Management', 'React Hooks nan pratik', 'Dizayn ak Tailwind'], time: '2-3 semèn', level: 'Evalyasyon' },
+            nodejs: { name: 'Node.js', logo: 'https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg', desc: 'Node.js se tankou sèvo ak misk pati "dèyè" (backend) yon sit wèb. Li pèmèt ou itilize JavaScript pou trete done, jere koneksyon itilizatè yo, ak kominike ak baz done yon fason ki trè rapid epi efikas.', learn: ['Express.js Framework', 'File System API', 'Middleware pattern', 'Environment Variables', 'NPM scripts'], time: '4-6 semèn', level: 'Entèmedyè' },
+            python: { name: 'Python', logo: 'https://www.vectorlogo.zone/logos/python/python-icon.svg', desc: 'Python se yon langaj ki trè popilè pou "backend" akòz fason li fasil pou li epi ekri. Avèk kad tankou FastAPI oswa Django, ou ka bati API ki solid epi ki sekirize trè vit, sitou pou pwojè done oswa AI.', learn: ['FastAPI / Django Basics', 'Pip & Virtual Environments', 'Async Programming', 'Data validation (Pydantic)', 'Database Integration'], time: '4-6 semèn', level: 'Entèmedyè' },
+            go: { name: 'Go (Golang)', logo: 'https://www.vectorlogo.zone/logos/golang/golang-icon.svg', desc: 'Go se yon langaj Google kreye ki trè rapid epi ki pafè pou jere anpil travay an menm tan. Li se pi bon chwa pou bati sèvis ki bezwen pèfòmans nivo segondè epi ki dwe kouri sou gwo sistèm.', learn: ['Go Syntax & Types', 'Goroutines & Channels', 'Gin / Fiber Framework', 'Standard Library power', 'Compiling & Binary'], time: '4-6 semèn', level: 'Entèmedyè' },
+            rest: { name: 'RESTful API & JWT', logo: 'https://www.clipartmax.com/png/middle/291-2915452_graph-ql-logo-graphql-logo-png.png', desc: 'RESTful API se yon fason estanda ki pèmèt aplikasyon yo kominike youn ak lòt. JWT (JSON Web Token) se yon fason sekirize pou verifye kiyès yon itilizatè ye lè li konente sou sit ou a.', learn: ['HTTP Methods (GET, POST, etc)', 'API Security (JWT)', 'Status Codes', 'Input Validation', 'Error Handling'], time: '3-4 semèn', level: 'Entèmedyè' },
+            postgresql: { name: 'PostgreSQL', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/960px-Postgresql_elephant.svg.png', desc: 'PostgreSQL se yon baz done trè pwisan ak solid ki sèvi pou sere tout enfòmasyon enpòtan yon aplikasyon bezwen. Li òganize done yo nan tablo ki gen relasyon ant yo, sa ki fè l fasil pou jwenn ak jere gwo kantite enfòmasyon san pèdi sekirite.', learn: ['SQL Queries (CRUD)', 'Database Schema Design', 'Relationships (Joins)', 'Indexing & Performance', 'Prisma ORM integration'], time: '3-4 semèn', level: 'Entèmedyè' },
+            redis: { name: 'Redis', logo: 'https://assets.stickpng.com/images/584830b5cef1014c0b5e4a9c.png', desc: 'Redis se yon magazen done ki trè rapid parce que li sere enfòmasyon yo nan memwa òdinatè a. Yo itilize l souvan pou "caching", sa vle di sere kopi done ki mande anpil tan pou jwenn pou sit la ka chaje pi vit.', learn: ['Caching Strategies', 'Key-Value storage', 'Data Expiration', 'Performance optimization'], time: '1-2 semèn', level: 'Avanse' },
+            project3: { name: 'Pwojè 3: Full Stack E-commerce', logo: 'https://cdn-icons-png.flaticon.com/512/1087/1087815.png', desc: 'Devlope yon sit e-commerce konplè ak panier, koneksyon itilizatè (Auth), ak yon baz done pou jere pwodwi yo ak kòmand yo.', learn: ['Full Stack Integration', 'Database Management', 'Auth & Security', 'Stripe Payment (Opsyonèl)'], time: '4-6 semèn', level: 'Evalyasyon' },
+            linux: { name: 'Linux Basics', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png', desc: 'Linux se sistèm eksplwatasyon ke pifò sèvè nan mond lan itilize. Aprann baz li yo pèmèt ou konprann kijan pou w jere sèvè w la epi kouri kòmand pou deplwaye aplikasyon w yo.', learn: ['Terminal & CLI', 'File Permissions', 'SSH Access', 'Package Management', 'Process Monitoring'], time: '2 semèn', level: 'Avanse' },
+            docker: { name: 'Docker', logo: 'https://assets.stickpng.com/images/62a9c7c08ff6441a2952dad3.png', desc: 'Docker se yon teknoloji ki pèmèt ou "vlope" aplikasyon w lan ak tout sa l bezwen pou l mache nan yon ti bwat ki rele "kontenè" (container). Sa garanti aplikasyon an ap kouri egzakteman menm jan sou nenpòt lòt sèvè.', learn: ['Dockerfile structure', 'Docker Compose files', 'Volume management', 'Container Networking', 'Optimization techniques'], time: '2-3 semèn', level: 'Avanse' },
+            cicd: { name: 'GitHub Actions', logo: 'https://assets.stickpng.com/images/5847f981cef1014c0b5e48be.png', desc: 'GitHub Actions se yon zouti otomasyon ki pèmèt ou teste epi deplwaye kòd ou otomatikman chak fwa ou fè yon chanjman. Sa garanti aplikasyon w lan toujou ap mache byen.', learn: ['Workflows & Pipelines', 'CI/CD automation', 'Automated Testing', 'Deployment triggers'], time: '1-2 semèn', level: 'Avanse' },
+            aws: { name: 'AWS & Monitoring', logo: 'https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg', desc: 'AWS se pi gwo platfòm Cloud nan mond lan. Monitoring se pwosesis kote ou siveye aplikasyon w lan an tan reyèl pou w wè si l ap mache byen oswa si gen erè.', learn: ['EC2 & S3 Basics', 'CloudWatch Monitoring', 'Error Logging', 'Performance Observability'], time: '3-4 semèn', level: 'Avanse' },
+            vercel: { name: 'Vercel', logo: 'https://www.vectorlogo.zone/logos/vercel/vercel-icon.svg', isWhite: true, desc: 'Vercel se yon platfòm kote ou ka mete sit wèb ou sou entènèt pou tout moun ka wè l nan yon sèl kout klòch. Li espesyalize nan pwojè React ak Next.js, epi li jere tout bagay otomatikman.', learn: ['Deployment', 'Preview Deployments', 'Edge Functions', 'Analytics'], time: '1 semèn', level: 'Entèmedyè' }
+        };
+
+        let activeIndex = 0;
+        const items = document.querySelectorAll('.roadmap-item');
+        const totalSteps = items.length;
+        let isProgrammaticScroll = false;
+
+        function updateRoadmap(scroll = true) {
+            items.forEach((item, index) => {
+                item.classList.remove('active', 'inactive');
+                if (index === activeIndex) {
+                    item.classList.add('active');
+                    if (scroll && !isProgrammaticScroll) {
+                        isProgrammaticScroll = true;
+                        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => { isProgrammaticScroll = false; }, 800);
+                    }
+                } else {
+                    item.classList.add('inactive');
+                }
+            });
+
+            document.getElementById('progressBar').style.width = `${(activeIndex / (totalSteps - 1)) * 100}%`;
+            document.getElementById('stepCounter').innerText = `${activeIndex + 1} / ${totalSteps}`;
+            document.getElementById('prevBtn').disabled = activeIndex === 0;
+            document.getElementById('nextBtn').disabled = activeIndex === totalSteps - 1;
+        }
+
+        function navigate(dir) {
+            activeIndex = Math.max(0, Math.min(totalSteps - 1, activeIndex + dir));
+            updateRoadmap(true);
+        }
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-40% 0% -40% 0%',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (isProgrammaticScroll) return;
+
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    const index = parseInt(id.replace('step-', ''));
+                    if (!isNaN(index) && index !== activeIndex) {
+                        activeIndex = index;
+                        updateRoadmap(false);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        items.forEach(item => observer.observe(item));
+
+        function showDetail(id) {
+            const tool = toolDetails[id];
+            if (!tool) return;
+
+            const html = `
+                <div class="details-header">
+                    <img src="${tool.logo}" alt="${tool.name}" class="${tool.isWhite ? 'logo-brighten' : ''}">
+                    <div>
+                        <h2>${tool.name}</h2>
+                        <span style="color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em;">${tool.level} • ${tool.time}</span>
+                    </div>
+                </div>
+                <div class="details-body">
+                    <p style="font-size: 1.25rem; color: #fff; margin-bottom: 30px; font-weight: 300; line-height: 1.6;">${tool.desc}</p>
+                    <h4>Metrize pwen sa yo:</h4>
+                    <ul>
+                        ${tool.learn.map(l => `<li>${l}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('detailsBody').innerHTML = html;
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeDetail() {
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+            if (e.key === 'Escape') closeDetail();
+        });
+
+        updateRoadmap(false);
+    </script>
+</body>
+</html>
