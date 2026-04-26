@@ -556,6 +556,7 @@
         <section class="intro roadmap-item" id="step-0">
             <h1>Bati yon karyè antanke Enjenyè Full Stack</h1>
             <p>Yon gid konplè nan lang Haytien pou ede ou navige nan mond devlopman lojisyèl la an 2026.</p>
+            <button class="cta-button" style="margin-top: 30px; padding: 15px 30px; font-size: 0.9rem;" onclick="showDetail('fullstack_career')">KI SA KARYÈ SA YE?</button>
             <div class="start-hint">Klike NEXT pou kòmanse vwayaj la ↓</div>
         </section>
 
@@ -881,6 +882,20 @@
 
     <script>
         const toolDetails = {
+            fullstack_career: { 
+                name: 'Karyè Full Stack', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/3242/3242257.png', 
+                desc: 'Yon Enjenyè Full Stack se yon pwofesyonèl ki gen kapasite pou travay sou tout pati yon aplikasyon: "Frontend" (sa itilizatè a wè) ak "Backend" (lojik epi baz done ki dèyè a). Nan 2026, sa a se youn nan profil ki pi mande paske li pèmèt yon moun bati yon pwojè konplè poukont li oswa dirije gwo ekip teknik.', 
+                learn: [
+                    'Salè Segondè: Full Stack Engineers touche pami pi gwo salè nan endistri a.',
+                    'Fleksibilite: Ou ka travay kòm Freelance, nan Startup, oswa nan gwo konpayi.',
+                    'Travay a Distans: Opòtinite pou travay pou konpayi entènasyonal depi lakay ou.',
+                    'Kreyativite: Kapasite pou bay nenpòt lide lavi depi nan kòmansman rive nan lafen.',
+                    'Demann Segondè: Tout biznis bezwen aplikasyon wèb ak mobil jodi a.'
+                ], 
+                time: '12 - 18 mwa', 
+                level: 'Vwayaj konplè' 
+            },
             html: { name: 'HTML5', logo: 'https://assets.stickpng.com/images/5847f5bdcef1014c0b5e489c.png', desc: 'HTML (HyperText Markup Language) reprezante tankou kolòn vèrtèbral yon sit wèb, li bay estrikti esansyèl pou kontni tankou tit, paragraf, ak imaj. Li itilize yon sistèm senp ki rele "tags" pou idantifye cada moso enfòmasyon, sa ki pèmèt navigatè a konnen egzakteman ki sa kontni an ye pou li ka afiche li byen pou itilizatè a', learn: ['Tags ak atribi bazik', 'Eleman semantik (header, nav, etc)', 'Fòm ak validasyon done', 'Aksesibilite (ARIA)', 'Baz SEO ak Meta tags'], time: '2-3 semèn', level: 'Debitan' },
             css: { name: 'CSS3', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/1280px-CSS3_logo.svg.png', desc: 'CSS (Cascading Style Sheets) se tankou rad ak makiyaj yon sit wèb, yo itilize l pou kontwole koulè, polis ekriti (fonts), ak fason paj wèb la ranje. Li pèmèt ou transfòme yon dokiman senp an yon bèl paj ki parèt pwofesyonèl, li defini egzakteman fason cada eleman HTML dwe parèt sou diferan gwosè ekran.', learn: ['Flexbox & CSS Grid', 'Responsive (Media Queries)', 'Animasyon & Transitions', 'Variables (Custom Properties)', 'SASS/SCSS Preprocessors'], time: '3-4 semèn', level: 'Debitan' },
             js: { name: 'JavaScript', logo: 'https://static.vecteezy.com/system/resources/previews/027/127/463/non_2x/javascript-logo-javascript-icon-transparent-free-png.png', desc: 'JavaScript se tankou sèvo ak venn yon sit wèb, li bay lojik ak mouvman entelijan ki fè paj la vin entèraktif epi vivan. Li pèmèt ou kreye fonksyonalite konplèks tankou galri foto ki ka defile, kat jeyografik entèraktif, ak mizajou an tan reyèl san ou pa bezwen rafrechi tout paj la nèt.', learn: ['DOM Manipulation', 'Async/Await & Promises', 'ES6+ Syntax (Arrow functions)', 'Fetch API & JSON', 'LocalStorage & Storage'], time: '6-8 semèn', level: 'Entèmedyè' },
