@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineer Roadmap 2026 | Miniskill</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --bg: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f3f4f6;
+            --text-dim: rgba(243, 244, 246, 0.4);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            overflow-x: hidden;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.15; animation: float 30s infinite ease-in-out; }
+        .orb-1 { width: 600px; height: 600px; background: var(--primary); top: -200px; left: -200px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--secondary); bottom: -150px; right: -150px; animation-delay: -10s; }
+        .orb-3 { width: 450px; height: 450px; background: var(--accent); top: 30%; left: 60%; animation-delay: -20s; }
+        
+        @keyframes float { 
+            0%, 100% { transform: translate(0, 0) scale(1); } 
+            33% { transform: translate(60px, -60px) scale(1.1); } 
+            66% { transform: translate(-40px, 40px) scale(0.9); } 
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            background: rgba(3, 7, 18, 0.5);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .roadmap-container {
+            max-width: 1200px;
+            margin: 120px auto 300px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .roadmap-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--accent), transparent);
+            transform: translateX(-50%);
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+            transition: var(--transition);
+            scroll-margin-top: 150px;
+        }
+
+        .roadmap-item.inactive {
+            opacity: 0.15;
+            filter: grayscale(0.8) blur(1px);
+            pointer-events: none;
+        }
+
+        .roadmap-item.active {
+            opacity: 1;
+            filter: none;
+            transform: scale(1.05);
+            pointer-events: all;
+        }
+
+        .milestone {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .roadmap-item.active .milestone {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .project-milestone {
+            background: linear-gradient(135deg, var(--secondary) 0%, #7c3aed 100%);
+            border: none;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2);
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .roadmap-item.active .project-milestone {
+            transform: scale(1.1);
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.4);
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            width: 380px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(12px);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .roadmap-item.left { justify-content: flex-start; padding-left: 100px; }
+        .roadmap-item.right { justify-content: flex-end; padding-right: 100px; }
+
+        .choice-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--border);
+            border-radius: 40px;
+            padding: 40px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+        }
+
+        .choice-title {
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            background: rgba(6, 182, 212, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .choice-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .choice-grid .tool-card {
+            width: 320px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 950;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 10px var(--primary-glow);
+            z-index: 5;
+            text-transform: uppercase;
+        }
+
+        .roadmap-item.left .tool-card::after,
+        .roadmap-item.right .tool-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 2px;
+            background: var(--border);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .roadmap-item.left .tool-card::after { right: -100px; }
+        .roadmap-item.right .tool-card::after { left: -100px; }
+
+        .roadmap-item.active .tool-card {
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(99, 102, 241, 0.2);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .roadmap-item.active .tool-card::after {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .tool-logo-wrap {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .roadmap-item.active .tool-logo-wrap {
+            border-color: var(--primary-glow);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .tool-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .logo-brighten {
+            filter: brightness(0) invert(1) drop-shadow(0 4px 8px rgba(255,255,255,0.2));
+        }
+
+        .tool-info h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .tool-info p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .details-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .details-overlay.active { display: flex; opacity: 1; }
+
+        .details-content {
+            background: linear-gradient(135deg, #111827, #030712);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 700px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(40px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .details-overlay.active .details-content { transform: translateY(0); }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover { background: var(--secondary); border-color: var(--secondary); transform: rotate(90deg); }
+
+        .details-header { display: flex; align-items: center; gap: 30px; margin-bottom: 35px; }
+        .details-header img { width: 80px; height: 80px; object-fit: contain; }
+        .details-header h2 { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.02em; }
+
+        .details-body h4 { color: var(--primary); margin: 30px 0 15px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+        .details-body ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+        .details-body li { padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid var(--border); color: var(--text-main); font-size: 0.95rem; }
+        .details-body li::before { content: '✓'; color: var(--accent); margin-right: 12px; font-weight: 900; }
+
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            z-index: 100;
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.6), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+        .cta-container {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            backdrop-filter: blur(20px);
+            padding: 60px 40px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(99, 102, 241, 0.1);
+            max-width: 700px;
+            width: 100%;
+        }
+        .cta-container h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 15px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-container p { font-size: 1.1rem; margin-bottom: 35px; color: var(--text-dim); line-height: 1.6; }
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 20px 45px;
+            border-radius: 50px;
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+        .cta-button:hover { 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 20px 40px var(--primary-glow);
+            background: #fff;
+            color: var(--primary);
+        }
+
+        .counter { font-weight: 700; font-size: 1rem; color: #fff; min-width: 80px; text-align: center; font-variant-numeric: tabular-nums; }
+
+        .intro {
+            text-align: center;
+            padding: 160px 20px 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: var(--transition);
+            scroll-margin-top: 100px;
+        }
+
+        .intro.inactive {
+            opacity: 0.1;
+            filter: blur(5px);
+        }
+
+        .intro h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 950;
+            line-height: 1.05;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 20%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+            max-width: 12ch;
+        }
+
+        .intro p {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        .start-hint {
+            margin-top: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+        @media (max-width: 768px) {
+            .roadmap-container::before { left: 30px; }
+            .roadmap-item { justify-content: flex-start !important; padding-left: 60px !important; margin-bottom: 50px; }
+            .tool-card { width: 100%; }
+            .roadmap-item.left .tool-card::after, .roadmap-item.right .tool-card::after {
+                left: -30px !important;
+                width: 30px !important;
+            }
+            .header { padding: 15px 25px; }
+            .intro h1 { font-size: 3rem; }
+            .details-content { padding: 30px 20px; }
+            .choice-grid .tool-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo">MINISKILL | AI ENGINEER ROADMAP 2026</div>
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <div class="roadmap-container" id="roadmap">
+        
+        <section class="intro roadmap-item" id="step-0">
+            <h1>Bati yon karyè antanke Enjenyè AI</h1>
+            <p>Yon gid konplè an kreyòl pou konprann jeni lojisyèl, entegrasyon modèl IA, sistèm ajan, RAG ak LLMOps an 2026.</p>
+            <div class="start-hint">Klike NEXT pou kòmanse vwayaj la ↓</div>
+        </section>
+
+        <!-- Milestone 1: Baz Jeni Lojisyèl -->
+        <div class="roadmap-item" id="step-1">
+            <div class="milestone">ETAP 1: BAZ JENI LOJISYÈL</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-2" onclick="showDetail('python')">
+            <div class="tool-card">
+                <div class="badge">OBLIGATWA</div>
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/python/python-icon.svg" alt="Python" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Python 3</h3>
+                    <p>Sentaks & Baz Pwogramasyon</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-3" onclick="showDetail('api')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/postman/postman-icon.svg" alt="API" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Konprann API</h3>
+                    <p>Kominikasyon ant Lojisyèl</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-4" onclick="showDetail('git')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/5847f981cef1014c0b5e48be.png" alt="Git" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Git & GitHub</h3>
+                    <p>Kontwòl Vèsyon Kòd</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-5" onclick="showDetail('techstack')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="Tech Stack" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Baz Zouti Teknolojik</h3>
+                    <p>DB, Backend & Frontend</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Milestone 2: Entegrasyon AI Debaz -->
+        <div class="roadmap-item" id="step-6">
+            <div class="milestone">ETAP 2: ENTEGRASYON AI DEBAZ</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-7" onclick="showDetail('llmapi')">
+            <div class="tool-card">
+                <div class="badge">REKÒMANDE</div>
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/openai/openai-icon.svg" alt="OpenAI API" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>API Modèl AI</h3>
+                    <p>OpenAI, Gemini & Claude</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-8" onclick="showDetail('huggingface')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/huggingface/huggingface-icon.svg" alt="Hugging Face" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Hugging Face</h3>
+                    <p>Modèl Open-Source</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-9" onclick="showDetail('project1')">
+            <div class="project-milestone">🚀 PWOJÈ 1: ASISTAN AI SIMP</div>
+        </div>
+
+        <!-- Milestone 3: Konstwi Sistèm AI Pa W -->
+        <div class="roadmap-item" id="step-10">
+            <div class="milestone">ETAP 3: SISTÈM AI AVANSE</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-11" onclick="showDetail('multistep')">
+            <div class="tool-card">
+                <div class="badge">REKÒMANDE</div>
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/langchain/langchain-icon.svg" alt="LangGraph" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Multi-Step Workflows</h3>
+                    <p>LangGraph & Ajan AI</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-12" onclick="showDetail('mcp')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://cdn.simpleicons.org/anthropic/ffffff" alt="MCP" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>MCP Protocol</h3>
+                    <p>Aksè Estriktire ak Zouti</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-13" onclick="showDetail('rag')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="RAG" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>RAG System</h3>
+                    <p>Rechèch sou Dokiman Prive</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-14" onclick="showDetail('vectordb')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/chroma/chroma-icon.svg" alt="Vector DB" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Baz Done Vektè</h3>
+                    <p>Chroma / Pinecone / pgvector</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-15" onclick="showDetail('project2')">
+            <div class="project-milestone">🚀 PWOJÈ 2: CHATBOT RAG & MCP</div>
+        </div>
+
+        <!-- Milestone 4: Skalabilite ak Fyabilite -->
+        <div class="roadmap-item" id="step-16">
+            <div class="milestone">ETAP 4: SKALABILITE & FYABILITE</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-17" onclick="showDetail('docker')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/62a9c7c08ff6441a2952dad3.png" alt="Docker" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Docker</h3>
+                    <p>Anbalaj Container Konsistan</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-18" onclick="showDetail('cloud')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="Cloud" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Platfòm Cloud</h3>
+                    <p>AWS / GCP / Render</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-19" onclick="showDetail('caching')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://assets.stickpng.com/images/584830b5cef1014c0b5e4a9c.png" alt="Redis" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Caching ak Redis</h3>
+                    <p>Optimizasyon Latans & Depans</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-20" onclick="showDetail('project3')">
+            <div class="project-milestone">🚀 PWOJÈ 3: PLATFÒM AI SOU CLOUD</div>
+        </div>
+
+        <!-- Milestone 5: LLMOps -->
+        <div class="roadmap-item" id="step-21">
+            <div class="milestone">ETAP 5: JERE AI ESTRATEJIKMAN (LLMOPS)</div>
+        </div>
+
+        <div class="roadmap-item left" id="step-22" onclick="showDetail('eval')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1541/1541402.png" alt="DeepEval" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Evalyasyon Kvalite</h3>
+                    <p>Tès Hallucination & DeepEval</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item right" id="step-23" onclick="showDetail('analytics')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://www.vectorlogo.zone/logos/posthog/posthog-icon.svg" alt="PostHog" class="tool-logo">
+                </div>
+                <div class="tool-info">
+                    <h3>Analitik Itilizasyon</h3>
+                    <p>PostHog / LangSmith</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item left" id="step-24" onclick="showDetail('routing')">
+            <div class="tool-card">
+                <div class="tool-logo-wrap">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="Model Routing" class="tool-logo logo-brighten">
+                </div>
+                <div class="tool-info">
+                    <h3>Model Routing</h3>
+                    <p>Optimizasyon Buji & Tokens</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="roadmap-item" id="step-25">
+            <div class="milestone">Felisitasyon! 🎉</div>
+        </div>
+
+        <div class="roadmap-item" id="step-26">
+            <div class="cta-container">
+                <h2>Pare pou kòmanse?</h2>
+                <p>Rejwenn platfòm <strong>MiniSkill</strong> la pou w aprann tout teknoloji ak konsèp AI sa yo ak pwofesè kalifye an kreyòl.</p>
+                <a href="https://miniskill.briye.co/search-courses" target="_blank" class="cta-button">Antre nan MiniSkill Kounye a</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="navigate(-1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="counter" id="stepCounter">1 / 27</div>
+        <button class="btn" id="nextBtn" onclick="navigate(1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <div class="details-overlay" id="overlay" onclick="closeDetail()">
+        <div class="details-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeDetail()">×</button>
+            <div id="detailsBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const toolDetails = {
+            python: { 
+                name: 'Python 3', 
+                logo: 'https://www.vectorlogo.zone/logos/python/python-icon.svg', 
+                desc: 'Python se langaj pwogramasyon prensipal pou nenpòt Enjenyè AI. Prèske tout gwo bibliyotèk ak zouti AI (OpenAI SDK, LangChain, Hugging Face, PyTorch) fèt an Python. Premye etap la se metrize varyab, kondisyon, bouk, ak fonksyon pa ekri kòd pratik nan ti pwojè olye w jis gade titoryèl pasivman.', 
+                learn: ['Varyab & tip done (str, int, float, bool)', 'Kondisyon (if/elif/else) ak bouk (for/while)', 'Fonksyon & modil nan Python', 'Skri kòd entèraktif ak egzèsis pratik', 'Miniskill leson entèraktif an kreyòl'], 
+                time: '4-6 semèn', 
+                level: 'Debitan' 
+            },
+            api: { 
+                name: 'Konprann API', 
+                logo: 'https://www.vectorlogo.zone/logos/postman/postman-icon.svg', 
+                desc: 'API (Application Programming Interface) se yon fason estriktire ki pèmèt de moso lojisyèl kominike (tankou yon faktè postal ki pote lèt ak kòmand). Yon enjenyè AI sèvi ak API tout tan pou voye demann bay modèl AI yo epi resevwa repons jeneratif pou aplikasyon an.', 
+                learn: ['Demann HTTP (GET, POST, PUT, DELETE)', 'Kominikasyon ak done JSON', 'Rele API modèl AI anndan lojisyèl', 'Jesyon otantifikasyon ak API Keys', 'Sèvi ak API pou chèche done an tan reyèl'], 
+                time: '2-3 semèn', 
+                level: 'Debitan' 
+            },
+            git: { 
+                name: 'Git & GitHub', 
+                logo: 'https://assets.stickpng.com/images/5847f981cef1014c0b5e48be.png', 
+                desc: 'Git ak GitHub ba ou posibilite pou w swiv tout chanjman nan kòd ou epi kolabore an ekip san ou pa pèdi anyen oswa efase travay lòt devlopè. Se yon zouti fondamantal ke chak enjenyè dwe metrize depi nan kòmansman.', 
+                learn: ['Git Commits, Branches ak Merges', 'Push & Pull sou GitHub', 'Jesyon konfli kòd (Merge conflicts)', 'Kolaborasyon an ekip ak Pull Requests', 'Bati yon pòtfolyo pwojè sou GitHub'], 
+                time: '2 semèn', 
+                level: 'Debitan' 
+            },
+            techstack: { 
+                name: 'Baz Zouti Teknolojik', 
+                logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg', 
+                desc: 'Konstui yon baz zouti debaz ou pral itilize chak jou: Baz done (MongoDB oswa PostgreSQL) pou estoke done, Backend framework (FastAPI oswa Node.js) pou lojik sèvè a, ak Frontend framework (React, Vue oswa Angular) pou entèfas itilizatè a.', 
+                learn: ['Baz done SQL ak NoSQL (PostgreSQL, MongoDB)', 'Backend Framework (FastAPI oswa Node.js)', 'Frontend Framework (React oswa Vue.js)', 'Kominikasyon ant Frontend ak Backend', 'Entegrasyon lojisyèl nòmal anvan AI'], 
+                time: '4-6 semèn', 
+                level: 'Entèmedyè' 
+            },
+            llmapi: { 
+                name: 'API Modèl AI', 
+                logo: 'https://www.vectorlogo.zone/logos/openai/openai-icon.svg', 
+                isWhite: true, 
+                desc: 'Aprann ekri kòd Python ki voye demand bay founisè modèl AI ki deja egziste yo (tankou OpenAI, Anthropic, Google Gemini) epi resevwa rezilta yo. Olye w eseye antrene yon modèl depi nan kòmansman, ou aprann jere modèl sa yo pou entegre entèlijans anndan lojisyèl ou.', 
+                learn: ['OpenAI / Anthropic / Gemini SDK', 'System Prompts & Chat Completions', 'Jesyon tokens ak limit yo', 'Streaming responses an tan reyèl', 'Strateji jere erè ak retries API'], 
+                time: '2-3 semèn', 
+                level: 'Entèmedyè' 
+            },
+            huggingface: { 
+                name: 'Hugging Face', 
+                logo: 'https://www.vectorlogo.zone/logos/huggingface/huggingface-icon.svg', 
+                desc: 'Hugging Face se pi gwo mache pou modèl AI open-source ki deja antrene. Olye ou depanse dè milye dola nan antrenman modèl, ou ka telechaje modèl ki deja parèt pou klasifye tèks, jenerasyon imaj, oswa tradiksyon nan kèk liy kòd Python.', 
+                learn: ['Hugging Face Hub & Transformers', 'Pipeline() & AutoModel API', 'Klasifikasyon tèks & sentiment analysis', 'Modèl open-source (Llama, Mistral)', 'Entegrasyon modèl lokal oswa cloud'], 
+                time: '3-4 semèn', 
+                level: 'Entèmedyè' 
+            },
+            project1: { 
+                name: 'Pwojè 1: Asistan AI Simp', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/1087/1087815.png', 
+                desc: 'Bati yon ti backend FastAPI ki konekte ak yon API modèl AI (OpenAI oswa Hugging Face) pou rezime tèks, reponn kesyon oswa jenerasyon kontni otomatik. Sa solidifye tout konpetans entegrasyon debaz AI ou yo.', 
+                learn: ['FastAPI endpoint ak LLM API', 'Prompts pèsonalize ak f-strings', 'Jesyon erè & API keys nan .env', 'Kominikasyon JSON', 'Pibliye pwojè sou GitHub'], 
+                time: '1-2 semèn', 
+                level: 'Evalyasyon' 
+            },
+            multistep: { 
+                name: 'Multi-Step Workflows', 
+                logo: 'https://www.vectorlogo.zone/logos/langchain/langchain-icon.svg', 
+                isWhite: true, 
+                desc: 'Zouti tankou LangGraph oswa LangChain pèmèt ou kreye workflows an plizyè etap ak ajan AI olye de yon sèl konvèsasyon. Pa egzanp: yon ajan ki chèche enfòmasyon, evalye konfyans li nan repons lan, verifye ak yon lòt modèl, epi jeneratè repons final la.', 
+                learn: ['LangGraph state graphs, nodes ak edges', 'LangChain chains & agents', 'Bouk verifikasyon ak self-correction', 'Asistan rechèch milti-etap', 'Jesyon memwa ak eta ajan an tan reyèl'], 
+                time: '3-4 semèn', 
+                level: 'Avanse' 
+            },
+            mcp: { 
+                name: 'Model Context Protocol (MCP)', 
+                logo: 'https://cdn.simpleicons.org/anthropic/ffffff', 
+                desc: 'MCP se yon fason estanda pou defini presizeman ki zouti yon modèl AI gen dwa itilize, ki enfòmasyon (inputs) zouti yo bezwen, ak kisa yo retounen. Tankou yon liv règleman ki anpeche modèl AI fè aksyon enprevizib oswa danjere nan sistèm ou an.', 
+                learn: ['Sèvè ak Kliyan MCP', 'Definisyon Zouti (Tools & JSON Schema)', 'Konekte AI ak baz done & API ekstèn', 'Sekirite ak kontwòl aksyon AI', 'Ekzèkute aksyon ki previzib ak modèl'], 
+                time: '2-3 semèn', 
+                level: 'Avanse' 
+            },
+            rag: { 
+                name: 'RAG System', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/2920/2920244.png', 
+                desc: 'Retrieval-Augmented Generation (RAG) rann yon modèl AI kapab konsilte dokiman prive konpayi w lan pou reponn kesyon san bezwen antrene sou yo (tankou yon egzamen liv ouvè). Etap yo: 1. Rechèch (Retrieval), 2. Amelyorasyon (Augmentation), 3. Jenerasyon (Generation).', 
+                learn: ['Rechèch nan dokiman prive (Retrieval)', 'Entegre dokiman nan Context Prompt (Augmentation)', 'Jenerasyon repons presi (Generation)', 'RAG pipelines pou antrepriz', 'Eliminasyon alisinasyon modèl'], 
+                time: '3-4 semèn', 
+                level: 'Avanse' 
+            },
+            vectordb: { 
+                name: 'Baz Done Vektè', 
+                logo: 'https://www.vectorlogo.zone/logos/chroma/chroma-icon.svg', 
+                isWhite: true, 
+                desc: 'Baz done vektè (Chroma, Pinecone, pgvector) se sistèm depo entelijan ki chèche done selon siyifikasyon yo (semantik) olye de mo egzak. Etap yo: Dekoupaj (Chunking) -> Embeddings (chif nimerik) -> Depo -> Rechèch Semantik.', 
+                learn: ['Dekoupaj dokiman (Chunking strategies)', 'Embeddings nimerik ak modèl vectoriel', 'Chroma, Pinecone oswa pgvector setup', 'Similarity search (Cosine / Euclidean)', 'Rechèch presi sou gwo volim done'], 
+                time: '3-4 semèn', 
+                level: 'Avanse' 
+            },
+            project2: { 
+                name: 'Pwojè 2: Chatbot RAG & MCP', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/1087/1087815.png', 
+                desc: 'Bati yon chatbot entelijan ki ka reponn kesyon sou dokiman prive ou yo (RAG) epi ki ka ekzèkute zouti ak MCP + LangGraph sou yon backend FastAPI.', 
+                learn: ['Vector Store & Embeddings setup', 'LangGraph Multi-step workflow', 'Entegrasyon zouti MCP', 'FastAPI endpoint pou Chatbot', 'Tès ak evalyasyon presizyon repons'], 
+                time: '2-3 semèn', 
+                level: 'Evalyasyon' 
+            },
+            docker: { 
+                name: 'Docker', 
+                logo: 'https://assets.stickpng.com/images/62a9c7c08ff6441a2952dad3.png', 
+                desc: 'Docker anbale kòd ou, depandans li yo, ak modèl AI yo nan yon container (tankou yon bwat bonbon ki byen anbale). Sa garanti aplikasyon an kouri egzakteman menm jan sou òdinatè w, sou òdinatè yon kolèg, ak sou yon sèvè Cloud.', 
+                learn: ['Dockerfile pou pwogram AI', 'Docker Compose pou App + VectorDB + Redis', 'Anbalaj modèl ak depandans', 'Pòtabilite ant lokal ak sèvè Cloud', 'Elimine pwoblèm "mache sou òdinatè m sèlman"'], 
+                time: '2-3 semèn', 
+                level: 'Avanse' 
+            },
+            cloud: { 
+                name: 'Platfòm Cloud', 
+                logo: 'https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg', 
+                isWhite: true, 
+                desc: 'Platfòm Cloud yo (AWS, GCP, Render) pèmèt ou ebèje aplikasyon AI ou an sou yon enfrastrikti puisan ki ka jere dè milye itilizatè an menm tan san sistèm nan pa kase.', 
+                learn: ['AWS / GCP / Render deployment', 'Deployment aplikasyon containerized', 'Scaling otomatik (Auto-scaling)', 'Jesyon sekirite ak nwaj (IAM)', 'Sèvis jere pou baz done ak modèl'], 
+                time: '3-4 semèn', 
+                level: 'Avanse' 
+            },
+            caching: { 
+                name: 'Caching ak Redis', 
+                logo: 'https://assets.stickpng.com/images/584830b5cef1014c0b5e4a9c.png', 
+                desc: 'Redis se yon magazen done ki trè rapid pou caching. Si anpil itilizatè poze menm kesyon an bay modèl AI a, Redis estoke repons lan premye fwa a epi reyitilize l san bezwen peye API modèl la ankò.', 
+                learn: ['Semantic Caching ak Redis', 'Estoke repons LLM ki répété', 'Redui tan repons (latency)', 'Rediksyon depans API (Cost optimization)', 'Cache invalidation & TTL strategies'], 
+                time: '2 semèn', 
+                level: 'Avanse' 
+            },
+            project3: { 
+                name: 'Pwojè 3: Platfòm AI sou Cloud', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/1087/1087815.png', 
+                desc: 'Deplwaye yon platfòm AI konplè sou Cloud ak Docker Compose (FastAPI, Redis Cache, ak Vector DB) pou yon pwodui reyèl ki ka grandi san pèdi pèfòmans.', 
+                learn: ['Docker Compose setup konplè', 'Deployment sou AWS / Render', 'Redis caching entegre', 'Monitoring logs an tan reyèl', 'Pòtfolyo avanse sou Cloud'], 
+                time: '3-4 semèn', 
+                level: 'Evalyasyon' 
+            },
+            eval: { 
+                name: 'Evalyasyon Kvalite (DeepEval)', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/1541/1541402.png', 
+                isWhite: true, 
+                desc: 'Zouti evalyasyon (tankou DeepEval oswa Ragas) aji tankou yon kontwòl kalite: yo teste sistèm AI ou an sistematikman pou detekte hallucinations (enfòmasyon fo ke modèl la di ak konfyans) epi verifye konsistans repons yo.', 
+                learn: ['DeepEval / Ragas testing frameworks', 'Deteksyon Hallucination', 'Evalyasyon Faithfulness ak Relevancy', 'Test A/B sou estrateji dekoupaj dokiman', 'Tès otomatik anndan CI/CD'], 
+                time: '2-3 semèn', 
+                level: 'Eksper' 
+            },
+            analytics: { 
+                name: 'Analitik Itilizasyon', 
+                logo: 'https://www.vectorlogo.zone/logos/posthog/posthog-icon.svg', 
+                desc: 'Sèvi ak zouti analitik (PostHog, Amplitude, LangSmith) pou swiv kijan moun reyèlman itilize sistèm AI a: ki fonksyonalite ki plis itilize, ak ki kote itilizatè yo kontre difikilte pou anpeche yo kite aplikasyon an.', 
+                learn: ['Tracking echanj ak itilizatè yo', 'Deteksyon drop-off rate ak santiman', 'Telemetry pou LLM apps (LangSmith/PostHog)', 'Dashboards pou pèfòmans ak itilizasyon', 'Amelyorasyon kontinyèl sou feedback'], 
+                time: '2 semèn', 
+                level: 'Eksper' 
+            },
+            routing: { 
+                name: 'Model Routing & Depans', 
+                logo: 'https://cdn-icons-png.flaticon.com/512/2103/2103633.png', 
+                isWhite: true, 
+                desc: 'Deside otomatikman ki lè pou itilize yon ti modèl rapid ak pa chè (pou ti travay senp) ak ki lè pou rele yon gwo modèl chè (pou travay ki mande gwo rezònman). Disiplin sa a rele LLMOps epi li ede ekonomize anpil tan ak lajan.', 
+                learn: ['Router pattern (Small vs Large LLM)', 'Cost tracking per request', 'Fallback strategies si yon modèl desann', 'Optimizasyon kontwòl tokens', 'Disiplin LLMOps an pwodiksyon'], 
+                time: '2-3 semèn', 
+                level: 'Eksper' 
+            }
+        };
+
+        let activeIndex = 0;
+        const items = document.querySelectorAll('.roadmap-item');
+        const totalSteps = items.length;
+        let isProgrammaticScroll = false;
+
+        function updateRoadmap(scroll = true) {
+            items.forEach((item, index) => {
+                item.classList.remove('active', 'inactive');
+                if (index === activeIndex) {
+                    item.classList.add('active');
+                    if (scroll && !isProgrammaticScroll) {
+                        isProgrammaticScroll = true;
+                        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => { isProgrammaticScroll = false; }, 800);
+                    }
+                } else {
+                    item.classList.add('inactive');
+                }
+            });
+
+            document.getElementById('progressBar').style.width = `${(activeIndex / (totalSteps - 1)) * 100}%`;
+            document.getElementById('stepCounter').innerText = `${activeIndex + 1} / ${totalSteps}`;
+            document.getElementById('prevBtn').disabled = activeIndex === 0;
+            document.getElementById('nextBtn').disabled = activeIndex === totalSteps - 1;
+        }
+
+        function navigate(dir) {
+            activeIndex = Math.max(0, Math.min(totalSteps - 1, activeIndex + dir));
+            updateRoadmap(true);
+        }
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-40% 0% -40% 0%',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (isProgrammaticScroll) return;
+
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    const index = parseInt(id.replace('step-', ''));
+                    if (!isNaN(index) && index !== activeIndex) {
+                        activeIndex = index;
+                        updateRoadmap(false);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        items.forEach(item => observer.observe(item));
+
+        function showDetail(id) {
+            const tool = toolDetails[id];
+            if (!tool) return;
+
+            const html = `
+                <div class="details-header">
+                    <img src="${tool.logo}" alt="${tool.name}" class="${tool.isWhite ? 'logo-brighten' : ''}">
+                    <div>
+                        <h2>${tool.name}</h2>
+                        <span style="color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em;">${tool.level} • ${tool.time}</span>
+                    </div>
+                </div>
+                <div class="details-body">
+                    <p style="font-size: 1.25rem; color: #fff; margin-bottom: 30px; font-weight: 300; line-height: 1.6;">${tool.desc}</p>
+                    <h4>Metrize pwen sa yo:</h4>
+                    <ul>
+                        ${tool.learn.map(l => `<li>${l}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('detailsBody').innerHTML = html;
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeDetail() {
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+            if (e.key === 'Escape') closeDetail();
+        });
+
+        updateRoadmap(false);
+    </script>
+</body>
+</html>
